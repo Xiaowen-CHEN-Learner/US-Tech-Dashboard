@@ -53,3 +53,23 @@ for ticker in universe:
 for event in brief["events"]:
     require(event["ticker"] in universe and event["url"].startswith("https://"), "Invalid event")
 print(f"Validated {len(universe)} companies, 35 annual results, 91 quarters, {len(market)} benchmark observations and {len(brief['items'])} news items.")
+
+catalog = read("products")
+day(catalog["asOf"])
+market_ids = [group["id"] for group in catalog["markets"]]
+require(market_ids and len(market_ids) == len(set(market_ids)), "Duplicate or missing product market")
+covered = set()
+product_count = 0
+for group in catalog["markets"]:
+    fields, products = group["fields"], group["products"]
+    tickers = {p["ticker"] for p in products}
+    require(len(products) == len(tickers) >= 2 and tickers <= set(universe), f"Invalid competitors in {group['id']}")
+    require(fields and len(fields) == len(set(fields)), f"Invalid criteria in {group['id']}")
+    for product in products:
+        values = product["values"]
+        require(len(values) == len(fields) and all(v.strip() for v in values), f"Incomplete comparison for {product['name']}")
+        require(product["sources"] and all(label and url.startswith("https://") for label, url in product["sources"]), f"Missing source for {product['name']}")
+    covered.update(tickers)
+    product_count += len(products)
+require(covered == set(universe), "Product coverage is missing a dashboard company")
+print(f"Validated {product_count} product entries across {len(market_ids)} markets.")

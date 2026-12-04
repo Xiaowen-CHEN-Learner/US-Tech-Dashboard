@@ -9,6 +9,7 @@ A research desk for seven U.S.-headquartered tech companies. The design follows 
 - **Overview** compares growth, operating margins and trailing revenue. Filter the company monitor by theme, click a ticker to drill down or export the latest quarterly comparison to CSV.
 - **Market performance** compares the Nasdaq-100 with the S&P 500 over one, three or five years. Hover, touch or use the chart’s arrow keys to inspect month-end values. The table gives the underlying observations.
 - **Company financials** contains five fiscal years and 13 reported quarters per company. Switch the charts between revenue and operating margin. The statement tables link each period to its SEC evidence.
+- **[Product comparison](https://xiaowen-chen-learner.github.io/US-Tech-Dashboard/#products)** puts competing offerings side by side across six markets. Select a company to find its markets, open vendor evidence under each column, or hide shared specifications. Product selections and review dates live in `data/products.json`.
 - **Earnings & news** includes dated releases, selected industry developments, a confirmed event calendar and questions for the next report. Filter by company or type.
 - **Sources & method** documents coverage, fiscal calendars, calculated metrics and benchmark construction.
 

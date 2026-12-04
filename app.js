@@ -4,11 +4,13 @@ const nav = [
   ["overview","Overview","M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"],
   ["markets","Market performance","M3 18l6-7 4 4 8-10 M3 21h18"],
   ["companies","Company financials","M4 21V7h8V3h7v18 M2 21h20 M7 10h2m-2 4h2m6-7h1m-1 4h1m-1 4h1"],
+  ["products","Product comparison","M3 5h18v14H3z M3 10h18 M9 5v14 M15 5v14"],
   ["briefing","Earnings & news","M4 4h16v16H4z M7 8h10 M7 12h4m2 0h4m-10 4h10"],
   ["sources","Sources & method","M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1z M12 6v14"]
 ];
 const blue="#3566e8", slate="#71849d", main=document.getElementById("main");
 let companies, filings, market, brief;
+let catalog, catalogStatus="idle", differencesOnly=false;
 let range=12, rankBy="growth", theme="", view="years", measure="rev", newsTicker="", newsType="";
 const charts=new Map();
 const byId=id=>document.getElementById(id);
@@ -113,6 +115,55 @@ function companyPage(c){
  return heading("Company financials","Follow reported results across fiscal years and quarters.")+`<div class="tabrow" role="navigation" aria-label="Select company">${companies.map(v=>`<a class="choice" href="${companyLink(v)}" ${v.ticker===c.ticker?'aria-current="page"':""}>${v.ticker}</a>`).join("")}</div><section class="panel">${panelhead(c.name+" · "+c.ticker,c.theme+" · "+r.period+" ended "+day(r.end))}<div class="cstats">${[["Revenue",money(r.rev)],["Revenue YoY",signed(g)],["Operating margin",pct(opMargin(r))],["Net income",money(r.net)]].map(([label,val])=>`<div><span>${label}</span><strong>${val}</strong></div>`).join("")}</div><p class="sub"><strong>Fiscal year to date</strong> · ${money(currentYtd)} revenue across ${fiscalCount} quarter${fiscalCount===1?"":"s"}, ${signed(100*(currentYtd/priorYtd-1))} year over year.</p>${news?`<div class="feedrow"><h3>${esc(news.title)}</h3><p>${esc(news.body)}</p>${link(news.url,day(news.date)+" earnings release")}</div>`:""}</section>
  <section class="panel">${panelhead("Financial history",isRev?"Consolidated revenue · USD billions":"Operating income as a percentage of revenue",`<div class="filters">${select("metric",[["rev","Revenue"],["margin","Operating margin"]],measure,"Chart metric")}${pills("Frequency",[["years","Annual"],["quarters","Quarterly"]],view)}</div>`)}${plotBox("history",c.name+" "+metric+" history")}<div class="scroll"><table class="datatable"><thead><tr><th>Fiscal period</th><th>Ended</th><th class="r">Revenue</th><th class="r">Operating income</th><th class="r">Op. margin</th><th class="r">Net income</th><th>Evidence</th></tr></thead><tbody>${[...list].reverse().map(z=>`<tr><td>${z.period}${z.derived?" *":""}</td><td>${day(z.end)}</td><td class="r money">${money(z.rev)}</td><td class="r money">${money(z.op)}</td><td class="r money">${pct(opMargin(z))}</td><td class="r money">${money(z.net)}</td><td>${z.sources.map((s,i)=>link(s,z.sources.length>1?"Filing "+(i+1):"SEC filing")).join(" · ")}</td></tr>`).join("")}</tbody></table></div><p class="caption">USD billions. ${list.some(z=>z.derived)?"* Fourth quarter derived from full year less the first nine months.":""}</p></section>`;
 }
+function productPage(marketId, companyId) {
+ const title = heading("Product comparison", "Compare competing products by market, specification and buying decision.");
+ if (!catalog) {
+   if (catalogStatus === "idle") loadCatalog();
+   return title + (catalogStatus === "failed"
+     ? '<section class="panel"><p>Product data could not be loaded.</p><button id="retry-products" class="action">Try again</button></section>'
+     : '<p role="status">Loading product comparisons…</p>');
+ }
+ const focus = companies.find(c => c.ticker === companyId);
+ const markets = focus ? catalog.markets.filter(m => m.products.some(p => p.ticker === focus.ticker)) : catalog.markets;
+ const selected = markets.find(m => m.id === marketId) || markets[0];
+ const products = selected.products;
+ const companyNames = new Map(companies.map(c => [c.ticker, c.name]));
+ const path = id => "#products/" + id + (focus ? "/" + focus.ticker : "");
+ const tabs = markets.map(m => `<a class="choice" href="${path(m.id)}" ${m === selected ? 'aria-current="page"' : ""}>${esc(m.name)}</a>`).join("");
+ const criterion = selected.fields.map((name, index) => {
+   const values = products.map(p => p.values[index]);
+   return {name, values, same: new Set(values).size === 1};
+ });
+ const shared = criterion.some(field => field.same);
+ const toggle = shared ? `<label class="product-toggle"><input type="checkbox" id="only-differences" ${differencesOnly ? "checked" : ""}> Differences only</label>` : "";
+ const heads = products.map(p => `<th scope="col" class="product-head${focus?.ticker === p.ticker ? " focused" : ""}"><a href="#companies/${p.ticker}">${esc(companyNames.get(p.ticker))} <span>${p.ticker}</span></a><strong>${esc(p.name)}</strong></th>`).join("");
+ const rows = criterion.filter(field => !(differencesOnly && field.same)).map(field =>
+   `<tr><th scope="row">${esc(field.name)}</th>${field.values.map(value => `<td>${esc(value)}</td>`).join("")}</tr>`
+ ).join("");
+ const sources = products.map(p => `<td>${p.sources.map(([label,url]) => link(url,label)).join("<br>")}</td>`).join("");
+ return title + `<section class="panel product-select"><div class="product-toolbar"><label for="product-company">Company ${select("product-company",companyOptions(),focus?.ticker || "","Company")}</label>
+   <span class="meta">Reviewed ${day(catalog.asOf)}</span></div>
+   <nav class="product-tabs" aria-label="Product markets">${tabs}</nav></section>
+   <section class="panel product-comparison"><div class="product-heading"><div><h2>${esc(selected.name)}</h2><p class="sub">${esc(selected.question)}</p></div>${toggle}</div>
+   <div class="product-scroll" tabindex="0" role="region" aria-label="${esc(selected.name)} comparison table">
+   <table class="product-matrix" data-columns="${products.length}"><caption class="sr">${esc(selected.name)} side-by-side comparison</caption>
+   <thead><tr><th scope="col">Comparison criteria</th>${heads}</tr></thead>
+   <tbody>${rows}<tr class="product-sources"><th scope="row">Vendor sources</th>${sources}</tr></tbody></table></div>
+   <p class="caption">${esc(selected.basis)}</p></section>
+   <section class="panel product-takeaway"><h2>Buying considerations</h2><p>${esc(selected.insight)}</p></section>`;
+}
+async function loadCatalog() {
+ catalogStatus = "loading";
+ try {
+   const response = await fetch("data/products.json");
+   if (!response.ok) throw Error("Product data unavailable");
+   catalog = await response.json();
+   catalogStatus = "ready";
+ } catch {
+   catalogStatus = "failed";
+ }
+ if (location.hash.split("/")[0] === "#products") render();
+}
 function briefing(){
  const match=i=>(!newsTicker||i.tickers.includes(newsTicker))&&(!newsType||i.type===newsType);
  const rows=brief.items.filter(match),events=brief.events.filter(e=>(!newsTicker||e.ticker===newsTicker)&&(!newsType||newsType==="Calendar"));
@@ -128,12 +179,12 @@ function download(){
  const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="us-tech-company-monitor-"+brief.asOf+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
 }
 function render(){
- const [requested,ticker]=location.hash.slice(1).split("/"), page=nav.some(n=>n[0]===requested)?requested:"overview";
+ const [requested,ticker,companyId]=location.hash.slice(1).split("/"), page=nav.some(n=>n[0]===requested)?requested:"overview";
  const currentId=document.activeElement?.id;
  charts.clear();
  byId("nav").innerHTML=nav.map(([id,name,path])=>`<a class="navitem" href="#${id}" ${page===id?'aria-current="page"':""}>${icon(path)}${name}</a>`).join("");
  const c=companies.find(co=>co.ticker===ticker)||companies[0];
- const pages={overview,markets:marketPage,companies:()=>companyPage(c),briefing,sources};
+ const pages={overview,markets:marketPage,companies:()=>companyPage(c),products:()=>productPage(ticker,companyId),briefing,sources};
  main.innerHTML=pages[page]();
  document.title=(page==="companies"?c.name:nav.find(n=>n[0]===page)[1])+" · Tech Monitor";
  paintCharts();
@@ -141,10 +192,18 @@ function render(){
 }
 main.addEventListener("change",e=>{
  const id=e.target.id,v=e.target.value;
+ if(id==="product-company"){
+   const markets=catalog.markets.filter(m=>!v || m.products.some(p=>p.ticker===v));
+   const current=markets.find(m=>m.id===location.hash.split("/")[1]) || markets[0];
+   location.hash="products/"+current.id+(v?"/"+v:"");
+   return;
+ }
+ if(id==="only-differences"){differencesOnly=e.target.checked;render();return}
  if(id==="rank")rankBy=v;else if(id==="theme")theme=v;else if(id==="metric")measure=v;else if(id==="news-ticker")newsTicker=v;else if(id==="news-type")newsType=v;else return;
  render();
 });
 main.addEventListener("click",e=>{
+ if(e.target.closest("#retry-products")){catalogStatus="idle";render();return}
  if(e.target.closest("#export")){download();return}
  const b=e.target.closest("button[data-control]");if(!b)return;
  if(b.dataset.control==="Range")range=Number(b.dataset.value);else if(b.dataset.control==="Frequency")view=b.dataset.value;
