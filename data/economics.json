@@ -1,0 +1,355 @@
+{
+  "AAPL": {
+    "segments": {
+      "end": "2026-09-26",
+      "rows": [
+        {
+          "name": "Americas",
+          "rev": 48680,
+          "op": 20981
+        },
+        {
+          "name": "Europe",
+          "rev": 32008,
+          "op": 13813
+        },
+        {
+          "name": "Greater China",
+          "rev": 17539,
+          "op": 6939
+        },
+        {
+          "name": "Japan",
+          "rev": 6540,
+          "op": 3194
+        },
+        {
+          "name": "Rest of Asia Pacific",
+          "rev": 9710,
+          "op": 4391
+        },
+        {
+          "name": "Corporate expenses",
+          "rev": 0,
+          "op": -13687
+        }
+      ],
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/0000320193-26-000020-index.htm",
+        "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm"
+      ]
+    },
+    "cash": {
+      "end": "2026-09-26",
+      "start": "2025-09-28",
+      "ocf": 145097.0,
+      "capex": 9041.0,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm"
+      ]
+    },
+    "equity": {
+      "shareDate": "2026-10-23",
+      "shares": [
+        {
+          "priceTicker": "AAPL",
+          "millions": 14532.182,
+          "class": "Common"
+        }
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+    }
+  },
+  "MSFT": {
+    "segments": {
+      "end": "2026-09-30",
+      "rows": [
+        {
+          "name": "Agents and Infra",
+          "rev": 76795,
+          "op": 40558
+        },
+        {
+          "name": "Devices and Consumer",
+          "rev": 15484,
+          "op": 5357
+        }
+      ],
+      "sources": [
+        "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast"
+      ]
+    },
+    "cash": {
+      "end": "2026-09-30",
+      "start": "2025-10-01",
+      "ocf": 195878.0,
+      "capex": 135921.0,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.htm",
+        "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/0001193125-26-436133-index.htm"
+      ]
+    },
+    "equity": {
+      "shareDate": "2026-10-22",
+      "shares": [
+        {
+          "priceTicker": "MSFT",
+          "millions": 7426.194552,
+          "class": "Common"
+        }
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"
+    }
+  },
+  "NVDA": {
+    "segments": {
+      "end": "2026-07-26",
+      "rows": [
+        {
+          "name": "Compute & Networking",
+          "rev": 88299,
+          "op": 62696
+        },
+        {
+          "name": "Graphics",
+          "rev": 7922,
+          "op": 3899
+        },
+        {
+          "name": "Corporate reconciliation",
+          "rev": 0,
+          "op": -2861.0
+        }
+      ],
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"
+      ]
+    },
+    "cash": {
+      "end": "2026-10-25",
+      "start": "2025-10-27",
+      "ocf": 158863.0,
+      "capex": 10140.0,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.htm",
+        "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/supplementalfinancialinfor.htm"
+      ]
+    },
+    "equity": {
+      "shareDate": "2026-08-21",
+      "shares": [
+        {
+          "priceTicker": "NVDA",
+          "millions": 24100.0,
+          "class": "Common"
+        }
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"
+    }
+  },
+  "GOOGL": {
+    "segments": {
+      "end": "2026-09-30",
+      "rows": [
+        {
+          "name": "Google Services",
+          "rev": 96302,
+          "op": 39157
+        },
+        {
+          "name": "Google Cloud",
+          "rev": 30709,
+          "op": 11121
+        },
+        {
+          "name": "Other Bets",
+          "rev": 372,
+          "op": -2047
+        },
+        {
+          "name": "Hedging / corporate activities",
+          "rev": 194,
+          "op": -7655
+        }
+      ],
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm"
+      ]
+    },
+    "cash": {
+      "end": "2026-09-30",
+      "start": "2025-10-01",
+      "ocf": 179551.0,
+      "capex": 159804.0,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.htm",
+        "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/0001652044-26-000084-index.htm"
+      ]
+    },
+    "equity": {
+      "shareDate": "2026-10-21",
+      "shares": [
+        {
+          "priceTicker": "GOOGL",
+          "millions": 5888.0,
+          "class": "A"
+        },
+        {
+          "priceTicker": "GOOGL",
+          "millions": 827.0,
+          "class": "B"
+        },
+        {
+          "priceTicker": "GOOG",
+          "millions": 5579.0,
+          "class": "C"
+        }
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm"
+    }
+  },
+  "AMZN": {
+    "segments": {
+      "end": "2026-09-30",
+      "rows": [
+        {
+          "name": "North America",
+          "rev": 112852,
+          "op": 8723
+        },
+        {
+          "name": "International",
+          "rev": 43108,
+          "op": 1580
+        },
+        {
+          "name": "AWS",
+          "rev": 45984,
+          "op": 17773
+        }
+      ],
+      "sources": [
+        "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/"
+      ]
+    },
+    "cash": {
+      "end": "2026-09-30",
+      "start": "2025-10-01",
+      "ocf": 168300.0,
+      "capex": 215192.0,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/0001018724-26-000004-index.htm",
+        "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/0001018724-26-000040-index.htm"
+      ],
+      "issuerBridge": {
+        "netCapex": 210657,
+        "priorFcf": 14788,
+        "priorOcf": 130691,
+        "source": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/"
+      }
+    },
+    "equity": {
+      "shareDate": "2026-10-21",
+      "shares": [
+        {
+          "priceTicker": "AMZN",
+          "millions": 10813.138306,
+          "class": "Common"
+        }
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"
+    }
+  },
+  "META": {
+    "segments": {
+      "end": "2026-09-30",
+      "rows": [
+        {
+          "name": "Family of Apps",
+          "rev": 64158,
+          "op": 17117
+        },
+        {
+          "name": "Reality Labs",
+          "rev": 443,
+          "op": -4129
+        }
+      ],
+      "sources": [
+        "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/"
+      ]
+    },
+    "cash": {
+      "end": "2026-09-30",
+      "start": "2025-10-01",
+      "ocf": 133087.0,
+      "capex": 104438.0,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/0001628280-26-003942-index.htm",
+        "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/0001628280-26-066773-index.htm"
+      ]
+    },
+    "equity": {
+      "shareDate": "2026-10-16",
+      "shares": [
+        {
+          "priceTicker": "META",
+          "millions": 2214.472367,
+          "class": "A"
+        },
+        {
+          "priceTicker": "META",
+          "millions": 341.768886,
+          "class": "B"
+        }
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm"
+    }
+  },
+  "AVGO": {
+    "segments": {
+      "end": "2026-08-02",
+      "rows": [
+        {
+          "name": "Semiconductor solutions",
+          "rev": 20839,
+          "op": 12770
+        },
+        {
+          "name": "Infrastructure software",
+          "rev": 8752,
+          "op": 7325
+        },
+        {
+          "name": "Unallocated expenses",
+          "rev": 0,
+          "op": -4140
+        }
+      ],
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm"
+      ]
+    },
+    "cash": {
+      "end": "2026-08-02",
+      "start": "2025-08-04",
+      "ocf": 40653.0,
+      "capex": 1250.0,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/0001730168-25-000121-index.htm",
+        "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/0001730168-26-000080-index.htm"
+      ]
+    },
+    "equity": {
+      "shareDate": "2026-08-28",
+      "shares": [
+        {
+          "priceTicker": "AVGO",
+          "millions": 4773.629865,
+          "class": "Common"
+        }
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm"
+    }
+  }
+}

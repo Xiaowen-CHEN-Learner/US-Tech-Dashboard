@@ -31,3 +31,23 @@ main{max-width:1680px;margin:auto;padding:31px clamp(20px,3vw,52px) 32px}main:fo
 .product-sources td{line-height:1.7}.product-takeaway{border-left:4px solid var(--blue)}
 .product-takeaway p{color:#41536d;margin:7px 0 0;max-width:90ch;font-size:15px}
 @media(max-width:680px){.product-matrix tr>:first-child{width:114px}.product-matrix th,.product-matrix td{padding:10px}.product-head strong{font-size:16px}.product-tabs .choice{font-size:13px;padding:5px 8px}.product-toolbar .meta{font-size:11px}}
+
+.growth-bars{list-style:none;padding:0;margin:18px 0;display:grid;gap:12px}
+.growth-bars li{display:grid;grid-template-columns:minmax(88px,auto) minmax(50px,1fr) 75px;align-items:center;gap:14px}
+.growth-bars a{color:var(--ink);text-decoration:none}.growth-bars a:hover strong{text-decoration:underline}
+.growth-bars small,.business small,.case-results small{display:block;color:var(--muted);font-size:12px}
+.growth-bars li>strong{text-align:right;font-size:14px}.growth-track{display:block;background:#edf1f6;height:10px;border-radius:3px;position:relative}
+.growth-track:before{content:"";position:absolute;left:var(--origin);height:14px;top:-2px;border-left:1px solid #71849d}
+.growth-track i{position:absolute;height:100%;border-radius:2px}
+.buyer{border-top:3px solid var(--blue)}.buyer .meta{margin-bottom:7px;color:#335994}
+.case-results,.quote-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:12px;margin-top:14px}
+.case-results article,.quote-grid fieldset{min-width:0;border:1px solid var(--border);border-radius:8px;background:#f8faff;padding:14px}
+.case-results h3{font-size:16px;margin:0 0 6px}.case-results small{margin-top:12px}.case-results p{margin:3px 0;font-size:15px;color:var(--ink)}
+.evidence{display:inline-block;font-size:12px;font-weight:600;color:#1c594a;background:#e2f4ec;border-radius:5px;padding:2px 6px}.evidence.missing{background:#f1ebdf;color:#77521c}
+details{margin:14px 0 2px}summary{color:#234fa3;cursor:pointer;font-weight:600}details p{line-height:1.55}
+.quote-grid fieldset{margin:0;background:white}.quote-grid legend{font-weight:600;padding:0 5px}.quote-grid label{display:block;font-size:13px;color:var(--muted);margin:8px 0}
+.quote-grid input[type=number]{box-sizing:border-box;display:block;margin-top:4px;width:100%;padding:7px 9px;border:1px solid #a8b6cd;border-radius:5px;font:inherit;color:var(--ink);background:#fff}.quote-grid .check{display:flex;gap:6px;align-items:center}.quote-grid output{font-weight:600;font-size:14px}
+.business{min-width:520px;table-layout:fixed}.business td{vertical-align:top}.business td>b{display:block}.business small{margin:3px 0 6px}
+.research-note{background:#edf3ff;border-left:3px solid #4776cd;padding:12px 14px;line-height:1.55}
+nav[aria-label="Financial reporting scope"]{margin:0 0 16px}
+@media(max-width:620px){.growth-bars li{gap:8px;grid-template-columns:84px minmax(35px,1fr) 66px}.growth-bars li>strong{font-size:13px}.case-results,.quote-grid{grid-template-columns:1fr}}

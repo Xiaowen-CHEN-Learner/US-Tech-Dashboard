@@ -5,27 +5,167 @@
       "id": "ai-accelerators",
       "name": "AI accelerators",
       "question": "Which processor fits a model training or inference workload?",
-      "insight": "Rubin has the highest rated memory bandwidth of these three chips. For an inference purchase, compare cost per million output tokens at the same model quality, batch size and latency target.",
-      "basis": "Specifications are per chip. Memory capacity uses each vendor’s published unit. Delivered throughput depends on the model and system configuration.",
-      "fields": ["Processor type", "Memory per chip", "Memory bandwidth per chip", "Example deployment"],
+      "insight": "A buyer needs both a full-system hourly price and sustained output throughput from a run meeting the workload targets. The published chip specifications alone do not price the workload.",
+      "basis": "Memory capacity is shown in decimal GB per chip, using the manufacturers’ published unit labels (1 GiB = 1.073741824 GB). Bandwidth is decimal TB/s per chip. Rated peaks do not establish application throughput.",
+      "fields": [
+        "Processor type",
+        "Memory per chip",
+        "Memory bandwidth per chip",
+        "Example deployment"
+      ],
       "products": [
-        {"ticker":"NVDA","name":"Rubin GPU","values":["GPU","Up to 288 GB HBM4","Up to 22 TB/s","Vera Rubin NVL72, including on Amazon EC2 P7-VeraRubin UltraServers."],"sources":[["Chip specifications","https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/"],["EC2 deployment","https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-p7-verarubin-rubin-available/"]]},
-        {"ticker":"AMZN","name":"Trainium3","values":["AWS-designed AI accelerator","144 GB HBM3e","4.9 TB/s","Amazon EC2 Trn3 UltraServers. Developers can use the AWS Neuron SDK with PyTorch."],"sources":[["AWS specifications","https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-ec2-trn3-ultraservers/"]]},
-        {"ticker":"GOOGL","name":"Ironwood TPU7x","values":["Google Tensor Processing Unit","192 GiB HBM","About 7.37 TB/s","Google Cloud TPU slices, with multiple chips connected for distributed workloads."],"sources":[["Cloud TPU specifications","https://docs.cloud.google.com/tpu/docs/tpu7x"]]}
-      ]
+        {
+          "ticker": "NVDA",
+          "name": "Rubin GPU",
+          "values": [
+            "GPU",
+            "Up to 288 GB HBM4",
+            "Up to 22 TB/s",
+            "Vera Rubin NVL72, including on Amazon EC2 P7-VeraRubin UltraServers."
+          ],
+          "sources": [
+            [
+              "Chip specifications",
+              "https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/"
+            ],
+            [
+              "EC2 deployment",
+              "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-p7-verarubin-rubin-available/"
+            ]
+          ],
+          "evidence": "Unavailable",
+          "result": "No matched Rubin run and full-system price verified.",
+          "business": "Compute & Networking"
+        },
+        {
+          "ticker": "AMZN",
+          "name": "Trainium3",
+          "values": [
+            "AWS-designed AI accelerator",
+            "144 GB HBM3e",
+            "4.9 TB/s",
+            "Amazon EC2 Trn3 UltraServers. Developers can use the AWS Neuron SDK with PyTorch."
+          ],
+          "sources": [
+            [
+              "AWS specifications",
+              "https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-ec2-trn3-ultraservers/"
+            ]
+          ],
+          "evidence": "Unavailable",
+          "result": "No matched Trainium3 run and full-system price verified.",
+          "business": "AWS"
+        },
+        {
+          "ticker": "GOOGL",
+          "name": "Ironwood TPU7x",
+          "values": [
+            "Google Tensor Processing Unit",
+            "206.2 GB HBM (vendor lists 192 GiB)",
+            "About 7.37 TB/s",
+            "Google Cloud TPU slices, with multiple chips connected for distributed workloads."
+          ],
+          "sources": [
+            [
+              "Cloud TPU specifications",
+              "https://docs.cloud.google.com/tpu/docs/tpu7x"
+            ]
+          ],
+          "evidence": "Unavailable",
+          "result": "No matched Ironwood run and full-system price verified.",
+          "business": "Google Cloud"
+        }
+      ],
+      "scenario": {
+        "title": "Serve an interactive research assistant",
+        "brief": "Run Llama 3.1 70B Instruct with the same checkpoint, fixed batch of 8, 2,048 input tokens and 256 generated tokens per request. Require five-shot MMLU accuracy within 0.5 percentage points of the BF16 reference, p95 time to first token ≤1 second and p95 time per subsequent token ≤50 ms. Compare U.S. on-demand full-system charges in USD at sustained load.",
+        "metric": "Cost per million output tokens",
+        "source": [
+          "MLCommons datacenter results",
+          "https://mlcommons.org/benchmarks/inference-datacenter/"
+        ]
+      }
     },
     {
       "id": "cloud-vms",
       "name": "Cloud virtual machines",
       "question": "What does a four-vCPU general-purpose instance provide?",
       "insight": "All three configurations offer four virtual CPUs. Google offers optional local SSD on this N2 size, while the selected AWS and Azure sizes use remote disks. That distinction matters for temporary scratch data.",
-      "basis": "These are named x86 instance sizes. Compare on-demand quotes in the same geography with the same operating system, disk capacity and outbound traffic.",
-      "fields": ["vCPUs", "Listed memory", "Instance storage", "Network specification"],
+      "basis": "Memory is normalized to GiB, including Google’s binary GB. Network rates use decimal Gbps. AWS lists instance network bandwidth, Azure an interface-aggregate maximum and Google default egress. These scopes differ.",
+      "fields": [
+        "vCPUs",
+        "Memory per VM (GiB)",
+        "Instance storage",
+        "Network specification"
+      ],
       "products": [
-        {"ticker":"AMZN","name":"EC2 m7i.xlarge","values":["4","16 GiB","Amazon EBS volumes. No local instance disk.","Up to 12.5 Gbps network bandwidth."],"sources":[["EC2 instance sizes","https://aws.amazon.com/ec2/instance-types/m7i/"]]},
-        {"ticker":"MSFT","name":"Azure Standard_D4s_v5","values":["4","16 GiB","Remote disks. No local temporary disk.","12,500 Mbps maximum network bandwidth across the VM’s interfaces."],"sources":[["Azure size specifications","https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dsv5-series"]]},
-        {"ticker":"GOOGL","name":"Compute Engine n2-standard-4","values":["4","16 GB (Google’s label)","Persistent Disk, with optional local SSD for temporary data.","Up to 10 Gbps default egress bandwidth."],"sources":[["Compute Engine specifications","https://docs.cloud.google.com/compute/docs/general-purpose-machines#n2_machine_types"]]}
-      ]
+        {
+          "ticker": "AMZN",
+          "name": "EC2 m7i.xlarge",
+          "values": [
+            "4",
+            "16 GiB",
+            "Amazon EBS volumes. No local instance disk.",
+            "Up to 12.5 Gbps network bandwidth."
+          ],
+          "sources": [
+            [
+              "EC2 instance sizes",
+              "https://aws.amazon.com/ec2/instance-types/m7i/"
+            ]
+          ],
+          "evidence": "Vendor-reported",
+          "result": "No local instance storage on this size.",
+          "business": "AWS"
+        },
+        {
+          "ticker": "MSFT",
+          "name": "Azure Standard_D4s_v5",
+          "values": [
+            "4",
+            "16 GiB",
+            "Remote disks. No local temporary disk.",
+            "Up to 12.5 Gbps across the VM’s interfaces (vendor lists 12,500 Mbps)."
+          ],
+          "sources": [
+            [
+              "Azure size specifications",
+              "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dsv5-series"
+            ]
+          ],
+          "evidence": "Vendor-reported",
+          "result": "No local temporary disk on this size.",
+          "business": "Agents and Infra"
+        },
+        {
+          "ticker": "GOOGL",
+          "name": "Compute Engine n2-standard-4",
+          "values": [
+            "4",
+            "16 GiB",
+            "Persistent Disk, with optional local SSD for temporary data.",
+            "Up to 10 Gbps default egress bandwidth."
+          ],
+          "sources": [
+            [
+              "Compute Engine specifications",
+              "https://docs.cloud.google.com/compute/docs/general-purpose-machines#n2_machine_types"
+            ],
+            [
+              "Google memory unit convention",
+              "https://cloud.google.com/products/compute/pricing/memory-optimized"
+            ]
+          ],
+          "evidence": "Vendor-reported",
+          "result": "Qualifies when configured with an optional Local SSD.",
+          "business": "Google Cloud"
+        }
+      ],
+      "scenario": {
+        "title": "Choose a VM for an ETL job with local scratch",
+        "brief": "A data team needs four x86 vCPUs, 16 GiB RAM and a local temporary SSD. Durable output is written to remote storage. The local SSD is a required configuration.",
+        "metric": "Meets the local-disk requirement"
+      }
     },
     {
       "id": "ethernet",
@@ -33,11 +173,57 @@
       "question": "How do the switch chips that connect AI clusters compare?",
       "insight": "The two chips advertise the same switching capacity. The design choice comes down to the surrounding network, including congestion control, network adapters and the switch systems available to deploy.",
       "basis": "The bandwidth figure is aggregate capacity for one switch chip. A port, a multi-chip chassis and an application each have a different throughput measure.",
-      "fields": ["Switching capacity per chip", "High-speed interfaces", "Traffic management", "System integration"],
+      "fields": [
+        "Switching capacity per chip",
+        "High-speed interfaces",
+        "Traffic management",
+        "System integration"
+      ],
       "products": [
-        {"ticker":"AVGO","name":"Tomahawk 6","values":["102.4 Tb/s","100G or 200G SerDes options.","Cognitive Routing 2.0 uses telemetry, congestion control and load balancing.","Switch silicon for system builders, with copper and co-packaged optics options in the family."],"sources":[["Broadcom product release","https://www.broadcom.com/company/news/product-releases/63146"]]},
-        {"ticker":"NVDA","name":"Spectrum-6","values":["102.4 Tb/s","200G SerDes.","Spectrum-X uses telemetry and adaptive routing to steer traffic around congestion.","Part of the Spectrum-X Ethernet platform, which combines switches, SuperNICs and networking software."],"sources":[["Spectrum-X specifications","https://www.nvidia.com/en-us/networking/spectrumx/"]]}
-      ]
+        {
+          "ticker": "AVGO",
+          "name": "Tomahawk 6",
+          "values": [
+            "102.4 Tb/s",
+            "100G or 200G SerDes options.",
+            "Cognitive Routing 2.0 uses telemetry, congestion control and load balancing.",
+            "Switch silicon for system builders, with copper and co-packaged optics options in the family."
+          ],
+          "sources": [
+            [
+              "Broadcom product release",
+              "https://www.broadcom.com/company/news/product-releases/63146"
+            ]
+          ],
+          "evidence": "Vendor-reported",
+          "result": "102.4 Tb/s · qualifies for the capacity shortlist.",
+          "business": "Semiconductor solutions"
+        },
+        {
+          "ticker": "NVDA",
+          "name": "Spectrum-6",
+          "values": [
+            "102.4 Tb/s",
+            "200G SerDes.",
+            "Spectrum-X uses telemetry and adaptive routing to steer traffic around congestion.",
+            "Part of the Spectrum-X Ethernet platform, which combines switches, SuperNICs and networking software."
+          ],
+          "sources": [
+            [
+              "Spectrum-X specifications",
+              "https://www.nvidia.com/en-us/networking/spectrumx/"
+            ]
+          ],
+          "evidence": "Vendor-reported",
+          "result": "102.4 Tb/s · qualifies for the capacity shortlist.",
+          "business": "Compute & Networking"
+        }
+      ],
+      "scenario": {
+        "title": "Select switch silicon for a 100 Tb/s fabric",
+        "brief": "A network team needs at least 100 Tb/s of aggregate rated switching capacity per chip. Shortlist qualifying designs, then test congestion and end-to-end throughput with the planned NICs and optics.",
+        "metric": "Rated capacity per switch chip"
+      }
     },
     {
       "id": "smartphones",
@@ -45,11 +231,68 @@
       "question": "What did the same storage tier buy at U.S. launch?",
       "insight": "The 256 GB Pixel launched $100 below the equivalent iPhone. Both have 6.3-inch screens. The iPhone offers a 2 TB storage option, while the Pixel has a 5× telephoto lens to the iPhone’s 4×.",
       "basis": "Standard Pro models at U.S. launch prices before tax, carrier promotions or trade-ins. The telephoto row uses the lens magnification.",
-      "fields": ["U.S. launch price · 256 GB", "Display diagonal", "Processor", "Telephoto lens", "Storage options"],
+      "fields": [
+        "U.S. launch price · 256 GB",
+        "Display diagonal",
+        "Processor",
+        "Telephoto lens",
+        "Storage options"
+      ],
       "products": [
-        {"ticker":"AAPL","name":"iPhone 18 Pro","values":["$1,199","6.3 inches","Apple A20 Pro","48 MP, 4×","256 GB, 512 GB, 1 TB, 2 TB"],"sources":[["Apple specifications","https://www.apple.com/iphone-18-pro/specs/"],["U.S. launch pricing","https://www.apple.com/newsroom/2026/09/get-ready-to-experience-iphone-18-pro-the-new-apple-watch-lineup-and-airpods-5/"]]},
-        {"ticker":"GOOGL","name":"Pixel 11 Pro","values":["$1,099","6.3 inches","Google Tensor G6","48 MP, 5×","256 GB, 512 GB, 1 TB"],"sources":[["Google specifications","https://store.google.com/us/product/pixel_11_pro_specs?hl=en-US"],["U.S. launch pricing","https://blog.google/products-and-platforms/devices/pixel/buy-pixel-11-phones-pixel-5-watch/"]]}
-      ]
+        {
+          "ticker": "AAPL",
+          "name": "iPhone 18 Pro",
+          "values": [
+            "$1,199",
+            "6.3 inches",
+            "Apple A20 Pro",
+            "48 MP, 4×",
+            "256 GB, 512 GB, 1 TB, 2 TB"
+          ],
+          "sources": [
+            [
+              "Apple specifications",
+              "https://www.apple.com/iphone-18-pro/specs/"
+            ],
+            [
+              "U.S. launch pricing",
+              "https://www.apple.com/newsroom/2026/09/get-ready-to-experience-iphone-18-pro-the-new-apple-watch-lineup-and-airpods-5/"
+            ]
+          ],
+          "evidence": "Vendor-reported",
+          "result": "$23,980 total · $980 over budget.",
+          "business": "Geographic segments"
+        },
+        {
+          "ticker": "GOOGL",
+          "name": "Pixel 11 Pro",
+          "values": [
+            "$1,099",
+            "6.3 inches",
+            "Google Tensor G6",
+            "48 MP, 5×",
+            "256 GB, 512 GB, 1 TB"
+          ],
+          "sources": [
+            [
+              "Google specifications",
+              "https://store.google.com/us/product/pixel_11_pro_specs?hl=en-US"
+            ],
+            [
+              "U.S. launch pricing",
+              "https://blog.google/products-and-platforms/devices/pixel/buy-pixel-11-phones-pixel-5-watch/"
+            ]
+          ],
+          "evidence": "Vendor-reported",
+          "result": "$21,980 total · $1,020 under budget.",
+          "business": "Google Services"
+        }
+      ],
+      "scenario": {
+        "title": "Equip a 20-person field team",
+        "brief": "Buy 20 unlocked 256 GB handsets at U.S. launch list prices with a $23,000 hardware budget before tax. Exclude carrier credits, trade-ins and accessories.",
+        "metric": "20 handsets at launch list price"
+      }
     },
     {
       "id": "advertising",
@@ -57,12 +300,80 @@
       "question": "Where does an advertiser reach a potential customer?",
       "insight": "A retailer can use Google to reach someone searching for a product, Meta to introduce it to a likely buyer and Amazon to promote a specific listing. Use the same attribution window when comparing acquisition costs.",
       "basis": "These campaigns compete for an advertiser’s sales budget. Placement and targeting controls differ, and realized costs depend on the auction.",
-      "fields": ["Audience signal", "Example placement", "What the advertiser supplies", "Typical conversion goal"],
+      "fields": [
+        "Audience signal",
+        "Example placement",
+        "What the advertiser supplies",
+        "Typical conversion goal"
+      ],
       "products": [
-        {"ticker":"GOOGL","name":"Google Search campaigns","values":["The shopper’s search query and its match to the advertiser’s keywords.","Google search results.","Keywords, ad headlines, descriptions and a landing page.","A purchase or lead on the advertiser’s site."],"sources":[["Google Ads campaign guide","https://support.google.com/google-ads/answer/9510373?hl=en"]]},
-        {"ticker":"META","name":"Advantage+ sales campaigns","values":["Meta’s delivery system predicts who is likely to convert.","Eligible Facebook and Instagram placements, including feeds and Reels.","Sales objective, creative assets and a campaign budget.","A purchase from an audience reached through Meta’s apps."],"sources":[["Meta sales campaigns","https://secure.facebook.com/business/ads/meta-advantage-plus/sales-campaigns"],["Placement options","https://secure.facebook.com/business/ads/meta-advantage-plus/placements"]]},
-        {"ticker":"AMZN","name":"Sponsored Products","values":["Shopping keywords or products, selected manually or through automatic targeting.","Amazon shopping results and product detail pages, with additional eligible publisher placements.","An eligible product listing, a bid and a budget. Amazon charges per click.","A purchase of the advertised product on Amazon."],"sources":[["Amazon Ads product guide","https://advertising.amazon.com/solutions/products/sponsored-products"]]}
-      ]
+        {
+          "ticker": "GOOGL",
+          "name": "Google Search campaigns",
+          "values": [
+            "The shopper’s search query and its match to the advertiser’s keywords.",
+            "Google search results.",
+            "Keywords, ad headlines, descriptions and a landing page.",
+            "A purchase or lead on the advertiser’s site."
+          ],
+          "sources": [
+            [
+              "Google Ads campaign guide",
+              "https://support.google.com/google-ads/answer/9510373?hl=en"
+            ]
+          ],
+          "evidence": "Unavailable",
+          "result": "Requires measured incremental first purchases from the retailer’s test.",
+          "business": "Google Services"
+        },
+        {
+          "ticker": "META",
+          "name": "Advantage+ sales campaigns",
+          "values": [
+            "Meta’s delivery system predicts who is likely to convert.",
+            "Eligible Facebook and Instagram placements, including feeds and Reels.",
+            "Sales objective, creative assets and a campaign budget.",
+            "A purchase from an audience reached through Meta’s apps."
+          ],
+          "sources": [
+            [
+              "Meta sales campaigns",
+              "https://secure.facebook.com/business/ads/meta-advantage-plus/sales-campaigns"
+            ],
+            [
+              "Placement options",
+              "https://secure.facebook.com/business/ads/meta-advantage-plus/placements"
+            ]
+          ],
+          "evidence": "Unavailable",
+          "result": "Requires measured incremental first purchases from the retailer’s test.",
+          "business": "Family of Apps"
+        },
+        {
+          "ticker": "AMZN",
+          "name": "Sponsored Products",
+          "values": [
+            "Shopping keywords or products, selected manually or through automatic targeting.",
+            "Amazon shopping results and product detail pages, with additional eligible publisher placements.",
+            "An eligible product listing, a bid and a budget. Amazon charges per click.",
+            "A purchase of the advertised product on Amazon."
+          ],
+          "sources": [
+            [
+              "Amazon Ads product guide",
+              "https://advertising.amazon.com/solutions/products/sponsored-products"
+            ]
+          ],
+          "evidence": "Unavailable",
+          "result": "Requires measured incremental first purchases from the retailer’s test.",
+          "business": "Retail segments"
+        }
+      ],
+      "scenario": {
+        "title": "Allocate a retailer’s acquisition budget",
+        "brief": "A retailer selling the same SKU on its own site and on Amazon will spend $10,000 per channel. Use comparable audiences and a holdout. Deduplicate new customers across storefronts and count incremental first purchases over the same seven-day window.",
+        "metric": "Spend per incremental new customer"
+      }
     },
     {
       "id": "productivity",
@@ -70,11 +381,61 @@
       "question": "What does a standard business subscription include?",
       "insight": "Both plans list at $14 per user per month on a one-year commitment. Desktop Excel and the way a team shares its storage allowance can matter more to a finance team than the identical base price.",
       "basis": "U.S. standard list prices per seat on a one-year commitment, excluding promotions and taxes. The Microsoft plan shown includes Teams.",
-      "fields": ["Monthly list price per seat", "Document and spreadsheet tools", "Business email and meetings", "Included file storage"],
+      "fields": [
+        "Monthly list price per seat",
+        "Document and spreadsheet tools",
+        "Business email and meetings",
+        "Included file storage"
+      ],
       "products": [
-        {"ticker":"MSFT","name":"Microsoft 365 Business Standard","values":["$14.00","Word, Excel and PowerPoint with installable desktop apps and web versions.","Outlook and Microsoft Teams.","1 TB of OneDrive cloud storage per user."],"sources":[["Microsoft plan and pricing","https://www.microsoft.com/en-us/microsoft-365/business/microsoft-365-business-standard"]]},
-        {"ticker":"GOOGL","name":"Google Workspace Business Standard","values":["$14.00","Docs, Sheets and Slides with browser-based collaboration.","Gmail and Google Meet.","2 TB per user contributed to a pool shared across the organization."],"sources":[["Workspace plans","https://workspace.google.com/business/"],["Pricing and pooled storage","https://workspace.google.com/pricing.html"]]}
-      ]
+        {
+          "ticker": "MSFT",
+          "name": "Microsoft 365 Business Standard",
+          "values": [
+            "$14.00",
+            "Word, Excel and PowerPoint with installable desktop apps and web versions.",
+            "Outlook and Microsoft Teams.",
+            "1 TB of OneDrive cloud storage per user."
+          ],
+          "sources": [
+            [
+              "Microsoft plan and pricing",
+              "https://www.microsoft.com/en-us/microsoft-365/business/microsoft-365-business-standard"
+            ]
+          ],
+          "evidence": "Vendor-reported",
+          "result": "$3,360 per year · includes desktop Excel.",
+          "business": "Agents and Infra"
+        },
+        {
+          "ticker": "GOOGL",
+          "name": "Google Workspace Business Standard",
+          "values": [
+            "$14.00",
+            "Docs, Sheets and Slides with browser-based collaboration.",
+            "Gmail and Google Meet.",
+            "2 TB per user contributed to a pool shared across the organization."
+          ],
+          "sources": [
+            [
+              "Workspace plans",
+              "https://workspace.google.com/business/"
+            ],
+            [
+              "Pricing and pooled storage",
+              "https://workspace.google.com/pricing.html"
+            ]
+          ],
+          "evidence": "Vendor-reported",
+          "result": "$3,360 per year · a separate Excel entitlement would be needed.",
+          "business": "Google Cloud"
+        }
+      ],
+      "scenario": {
+        "title": "License a 20-person finance team",
+        "brief": "The team needs installed desktop Excel for its existing workbooks. Price 20 seats for 12 months at U.S. annual-commitment list rates, before tax and promotions.",
+        "metric": "Annual license cost and desktop Excel"
+      }
     }
   ]
 }
