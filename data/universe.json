@@ -1,0 +1,9 @@
+[
+  {"ticker":"AAPL","name":"Apple","theme":"Hardware","cik":320193,"color":"#5c657d"},
+  {"ticker":"MSFT","name":"Microsoft","theme":"Cloud","cik":789019,"color":"#3068e8"},
+  {"ticker":"NVDA","name":"NVIDIA","theme":"Chips","cik":1045810,"color":"#228362"},
+  {"ticker":"GOOGL","name":"Alphabet","theme":"Platforms","cik":1652044,"color":"#a36c24"},
+  {"ticker":"AMZN","name":"Amazon","theme":"Cloud","cik":1018724,"color":"#c9703d"},
+  {"ticker":"META","name":"Meta","theme":"Platforms","cik":1326801,"color":"#6e5ac5"},
+  {"ticker":"AVGO","name":"Broadcom","theme":"Chips","cik":1730168,"color":"#b2526b"}
+]
