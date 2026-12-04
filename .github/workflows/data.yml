@@ -14,8 +14,10 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Fetch SEC financial statements
+        env:
+          DATA_USER_AGENT: "US-Tech-Dashboard 1.0 (52565602+Xiaowen-CHEN-Learner@users.noreply.github.com)"
         id: filings
         continue-on-error: true
         run: python3 scripts/refresh.py financials
