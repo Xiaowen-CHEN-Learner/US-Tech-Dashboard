@@ -1,40 +1,15 @@
-name: Refresh research data
+name: Check dashboard
 on:
-  workflow_dispatch:
   push:
-    paths:
-      - 'scripts/refresh.py'
-      - '.github/workflows/data.yml'
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
-  contents: write
-concurrency:
-  group: research-snapshot
-  cancel-in-progress: false
+  contents: read
 jobs:
-  refresh:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - name: Fetch SEC financial statements
-        env:
-          DATA_USER_AGENT: "US-Tech-Dashboard 1.0 (52565602+Xiaowen-CHEN-Learner@users.noreply.github.com)"
-        id: filings
-        continue-on-error: true
-        run: python3 scripts/refresh.py financials
-      - name: Fetch matched FRED closes
-        id: market
-        continue-on-error: true
-        run: python3 scripts/refresh.py market
-      - name: Save completed datasets
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
-          if ! git diff --cached --quiet; then
-            git commit -m "Update sourced tech research snapshot"
-            git pull --rebase origin main
-            git push
-          fi
-      - name: Check provider results
-        if: steps.filings.outcome != 'success' || steps.market.outcome != 'success'
-        run: exit 1
+      - run: python3 scripts/check.py
+      - run: node --check app.js

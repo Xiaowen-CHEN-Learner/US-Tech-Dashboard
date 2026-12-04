@@ -70,18 +70,34 @@ def records(facts, cik):
     recent = sorted(quarters.values(), key=lambda r:r["end"])[-13:]
     if len(annual) < 5 or len(recent) < 9:
         raise ValueError(f"Incomplete filing history for CIK {cik}")
+    for year in annual:
+        year["period"] = "FY " + year["end"][:4]
+    for quarter in recent:
+        end = date.fromisoformat(quarter["end"])
+        closest = min((date.fromisoformat(y["end"]) for y in annual), key=lambda d:abs((d - end).days))
+        ordinal = closest.year * 4 + 3 + round((end - closest).days / 91.3125)
+        quarter["period"] = f"Q{ordinal % 4 + 1} FY{ordinal // 4}"
     result = {"years":annual[-5:],"quarters":recent}
     for group in result.values():
         for row in group:
             row["sources"] = sorted(row["sources"])
     return result
 
-def financials():
+def financials(input_dir=None):
     result = {}
+    supplements = json.loads((DATA / "earnings_supplement.json").read_text())
     for co in json.loads((DATA / "universe.json").read_text()):
         cik = co["cik"]
-        raw = json.loads(fetch(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010}.json"))
+        if input_dir:
+            raw = json.loads((input_dir / f"{co['ticker']}.json").read_text())
+        else:
+            raw = json.loads(fetch(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010}.json"))
         result[co["ticker"]] = records(raw["facts"]["us-gaap"], cik)
+        history = result[co["ticker"]]
+        quarters = {r["end"]: r for r in history["quarters"]}
+        for item in supplements.get(co["ticker"], []):
+            quarters.setdefault(item["end"], item)
+        history["quarters"] = [quarters[k] for k in sorted(quarters)[-13:]]
         print(co["ticker"], result[co["ticker"]]["quarters"][-1]["end"], flush=True)
         time.sleep(.3)
     save("financials.json", result)
@@ -113,5 +129,9 @@ def market():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("dataset", choices=("financials","market"))
-    mode = parser.parse_args().dataset
-    {"financials":financials, "market":market}[mode]()
+    parser.add_argument("--input-dir", type=Path, help="Folder with SEC companyfacts documents named TICKER.json")
+    args = parser.parse_args()
+    if args.dataset == "financials":
+        financials(args.input_dir)
+    else:
+        market()
